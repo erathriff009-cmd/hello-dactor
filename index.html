@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Pilza 🎉❤️</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { overflow-x: hidden; }
+    .heart { position: fixed; font-size: 24px; pointer-events: none; animation: floatUp 4s linear forwards; }
+    @keyframes floatUp {
+      0% { transform: translateY(0) translateX(0); opacity: 1; }
+      100% { transform: translateY(-200px) translateX(50px); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-rose-100 via-pink-100 to-rose-200 min-h-screen flex flex-col items-center text-center p-6">
+
+  <!-- Emotional Title -->
+  <h1 class="text-5xl font-extrabold text-rose-700 drop-shadow-xl mt-10 animate-fadeInSlow">
+    Happy Birthday, Pilza ❤️
+  </h1>
+  <p class="text-gray-700 mt-3 text-xl">
+    Aaj ka din sirf tumhara hai… aur yeh choti si duniya maine tumhare liye banayi hai.
+  </p>
+
+  <!-- Emotional Card -->
+  <div class="bg-white/80 backdrop-blur-xl p-10 rounded-3xl shadow-2xl max-w-2xl mt-10 border border-rose-200 animate-fadeIn">
+    <img src="/mnt/data/2c678e82-10cb-4f0e-bcc0-adc988dd4ebb.jpg" class="rounded-3xl shadow-xl mb-6 w-full" />
+
+    <p class="text-2xl text-rose-700 font-semibold leading-relaxed animate-fadeInSlow">
+      Jab bhi tumhari tasveer dekhta hoon… dil bas ek hi baat kehta hai:<br>
+      <span class="font-bold text-rose-800 text-3xl">“Yeh ladki meri zindagi ka sabse khoobsurat hissa hai.”</span><br><br>
+      Distance chahe jitni bhi ho… tumhara asar mere dil pe hamesha reh ta hai.
+    </p>
+
+    <button id="surpriseBtn" class="mt-8 px-8 py-3 bg-rose-600 text-white rounded-2xl shadow-lg hover:bg-rose-700 hover:scale-105 transition font-semibold text-lg">Tap for Something From My Heart 💗</button>
+
+    <p id="message" class="text-3xl font-bold text-rose-700 mt-8 hidden animate-fadeInSlow">
+      Tum sirf meri zindagi ka hissa nahi… tum meri poori zindagi ho, Pilza. ❤️
+    </p>
+  </div>
+
+  <!-- Balloons / Hearts -->
+  <style>
+    .balloon { position: fixed; bottom: -150px; font-size: 40px; animation: rise 8s linear infinite; opacity: 0.9; }
+    @keyframes rise { 0% { transform: translateY(0); } 100% { transform: translateY(-120vh); } }
+    .heart { position: fixed; font-size: 24px; pointer-events: none; animation: floatUp 4s linear forwards; }
+    @keyframes floatUp { 0% { transform: translateY(0) translateX(0); opacity: 1; } 100% { transform: translateY(-200px) translateX(50px); opacity: 0; } }
+    .cake { animation: cakeBounce 2s infinite ease-in-out; }
+    @keyframes cakeBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  </style>
+
+  <!-- Floating Balloons -->
+  <script>
+    const colors = ["🎈", "🎀", "🎊", "🎈"]; 
+    for (let i = 0; i < 12; i++) {
+      const b = document.createElement('div');
+      b.classList.add('balloon');
+      b.textContent = colors[Math.floor(Math.random() * colors.length)];
+      b.style.left = Math.random() * window.innerWidth + 'px';
+      b.style.animationDelay = (Math.random() * 5) + 's';
+      document.body.appendChild(b);
+    }
+  </script>
+
+  <!-- Cake Section -->
+  <div class="mt-10 flex flex-col items-center animate-fadeInSlow">
+    <div class="text-7xl cake">🎂</div>
+    <h2 class="text-3xl font-bold text-rose-700 mt-4">Happy Birthday, Doctor Sahab ❤️</h2>
+    <p class="text-gray-700 mt-2 text-lg">Tum jitni mehnati, pyaari, aur sincere ho… dekhna  ak din zaroor dactor banou ghi ap madam G 🤭.</p>
+  </div>
+
+  <!-- Heart + Surprise Script -->
+  <script>
+    const btn = document.getElementById('surpriseBtn');
+    const msg = document.getElementById('message');
+
+    btn.addEventListener('click', () => {
+      msg.classList.remove('hidden');
+      createHearts();
+      fireworks();
+    });
+
+    function createHearts() {
+      for (let i = 0; i < 35; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.textContent = '💖';
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.top = window.innerHeight + 'px';
+        heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+      }
+    }
+
+    function fireworks() {
+      for (let i = 0; i < 15; i++) {
+        const spark = document.createElement('div');
+        spark.textContent = '✨';
+        spark.style.position = 'fixed';
+        spark.style.left = Math.random() * window.innerWidth + 'px';
+        spark.style.top = Math.random() * window.innerHeight + 'px';
+        spark.style.fontSize = '30px';
+        spark.style.animation = 'fade 2s linear forwards';
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 2000);
+      }
+    }
+  </script>
+
+</body>
+</html>
